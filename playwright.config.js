@@ -1,4 +1,3 @@
-// @ts-check
 require('dotenv').config();
 const { defineConfig, devices } = require('@playwright/test');
 
@@ -15,10 +14,8 @@ module.exports = defineConfig({
     navigationTimeout: 60_000,
   },
   projects: [
-    // Cloud projects use the format browser:version:platform@lambdatest
     { name: 'chrome:latest:Windows 10@lambdatest', use: { viewport: { width: 1920, height: 1080 } } },
     { name: 'pw-firefox:latest:MacOS Sonoma@lambdatest', use: { viewport: { width: 1920, height: 1080 } } },
-    // Local run, to debug without using cloud minutes
     { name: 'local', use: { ...devices['Desktop Chrome'] } },
   ],
 });
